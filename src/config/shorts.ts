@@ -4,6 +4,8 @@ export interface Short {
   articleSlug?: string;
 }
 
+export const shortsChannelId = "UCgcza23D9pvm0-zLFRjYDjw";
+
 export const shortsChannelUrl = "https://www.youtube.com/@qyrnsec/shorts";
 
 export const shorts: Short[] = [

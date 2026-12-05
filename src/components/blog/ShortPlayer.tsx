@@ -34,7 +34,7 @@ export default function ShortPlayer({ id, title, isPlaying, onPlay }: ShortPlaye
             src={getShortPosterPath(id)}
             alt=""
             fill
-            sizes="(max-width: 768px) 260px, 290px"
+            sizes="(max-width: 768px) 260px, 330px"
             className="object-cover"
           />
           <span className="absolute inset-x-0 bottom-0 flex items-end bg-gradient-to-t from-black/80 to-transparent p-4 pt-16">

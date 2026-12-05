@@ -6,6 +6,7 @@ import { ArrowRight, Terminal, Github, Target, Tag } from "lucide-react";
 import PostCard from "./PostCard";
 import FeaturedPostCard from "./FeaturedPostCard";
 import ShortsSection from "./ShortsSection";
+import type { ShortStats } from "@/lib/shortStats";
 import { siteConfig } from "@/config/site";
 import type { Post } from "#site/content";
 
@@ -35,9 +36,10 @@ const socials = [
 interface HomeContentProps {
   recent: Post[];
   tags: { tag: string; count: number }[];
+  shortStats: Record<string, ShortStats>;
 }
 
-export default function HomeContent({ recent, tags }: HomeContentProps) {
+export default function HomeContent({ recent, tags, shortStats }: HomeContentProps) {
   return (
     <motion.div
       variants={containerVariants}
@@ -150,7 +152,7 @@ export default function HomeContent({ recent, tags }: HomeContentProps) {
       </motion.section>
 
       <motion.section variants={itemVariants}>
-        <ShortsSection />
+        <ShortsSection stats={shortStats} />
       </motion.section>
 
       {tags.length > 0 && (

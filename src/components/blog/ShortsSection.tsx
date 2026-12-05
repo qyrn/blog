@@ -7,8 +7,16 @@ import { ArrowRight } from "lucide-react";
 import ShortPlayer from "./ShortPlayer";
 import { shorts, shortsChannelUrl, getShortPosterPath } from "@/config/shorts";
 import type { Short } from "@/config/shorts";
+import type { ShortStats } from "@/lib/shortStats";
 
-export default function ShortsSection() {
+const viewFormat = new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 });
+const dateFormat = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric" });
+
+function formatViews(views: number): string {
+  return `${viewFormat.format(views)} ${views === 1 ? "view" : "views"}`;
+}
+
+export default function ShortsSection({ stats }: { stats: Record<string, ShortStats> }) {
   const [selected, setSelected] = useState<Short>(shorts[0]);
   const [isPlaying, setIsPlaying] = useState(false);
 
@@ -33,7 +41,7 @@ export default function ShortsSection() {
           <ArrowRight className="h-3 w-3" />
         </a>
       </div>
-      <div className="grid gap-6 md:grid-cols-[290px_minmax(0,1fr)] md:items-center md:gap-10">
+      <div className="grid gap-6 md:grid-cols-[330px_minmax(0,1fr)] md:items-center md:gap-10">
         <div className="mx-auto w-full max-w-[260px] md:max-w-none">
           <ShortPlayer
             id={selected.id}
@@ -45,23 +53,24 @@ export default function ShortsSection() {
         <ul className="flex flex-col gap-2">
           {shorts.map((short) => {
             const isSelected = short.id === selected.id;
+            const shortStats = stats[short.id];
             return (
               <li
                 key={short.id}
                 aria-current={isSelected}
-                className={`relative flex items-center gap-4 rounded-lg border p-3 transition-colors ${
+                className={`relative flex items-center gap-5 rounded-lg border p-2.5 pb-7 transition-colors sm:pb-2.5 ${
                   isSelected
                     ? "border-accent/40 bg-bg-card"
                     : "border-transparent hover:bg-bg-card"
                 }`}
               >
-                <div className="relative aspect-video w-28 shrink-0 overflow-hidden rounded-md border border-border sm:w-44">
+                <div className="relative aspect-[9/16] w-16 shrink-0 overflow-hidden rounded-md border border-border sm:w-[76px]">
                   <Image
                     src={getShortPosterPath(short.id)}
                     alt=""
                     fill
-                    sizes="(max-width: 640px) 112px, 176px"
-                    className="object-cover object-[50%_38%]"
+                    sizes="(max-width: 640px) 64px, 76px"
+                    className="object-cover"
                   />
                 </div>
                 <div className="min-w-0">
@@ -84,6 +93,15 @@ export default function ShortsSection() {
                     </Link>
                   )}
                 </div>
+                {shortStats && (
+                  <p className="pointer-events-none absolute bottom-2 right-3 flex gap-2 text-xs text-text-dim">
+                    <span>{formatViews(shortStats.views)}</span>
+                    <span aria-hidden="true">·</span>
+                    <time dateTime={shortStats.publishedAt}>
+                      {dateFormat.format(new Date(shortStats.publishedAt))}
+                    </time>
+                  </p>
+                )}
               </li>
             );
           })}
