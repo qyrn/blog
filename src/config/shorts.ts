@@ -8,6 +8,10 @@ export const shortsChannelUrl = "https://www.youtube.com/@qyrnsec/shorts";
 
 export const shorts: Short[] = [
   {
+    id: "FqyuUTTuU3E",
+    title: "Password spraying : pourquoi l'alerte brute force le rate",
+  },
+  {
     id: "Xf-wAQGE0ho",
     title: "Impossible travel : comment un SOC repère un compte volé",
   },
