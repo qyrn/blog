@@ -10,6 +10,11 @@ export const shortsChannelUrl = "https://www.youtube.com/@qyrnsec/shorts";
 
 export const shorts: Short[] = [
   {
+    id: "_O3Fiv3boqQ",
+    title: "Mon site s'est fait attaquer le lendemain de son lancement",
+    articleSlug: "trois-vagues-attaque-clubcine-2026",
+  },
+  {
     id: "FqyuUTTuU3E",
     title: "Password spraying : pourquoi l'alerte brute force le rate",
   },
